@@ -1,0 +1,13 @@
+[package]
+name = "photo-book"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.5", features = ["derive"] }
+image = { version = "0.24.9", default-features = true, features = ["jpeg", "png"] }
+libheif-rs = "1.1"
+printpdf = { version = "0.7", default-features = false, features = ["embedded_images"] }
+rayon = "1.10"
+walkdir = "2.5"
