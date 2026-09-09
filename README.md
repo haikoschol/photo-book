@@ -16,7 +16,16 @@ Command line tool that scans an input directory and builds a PDF photo book from
 
 Rust toolchain and Cargo.
 
-For reliable HEIC decoding, install system `libheif` and wire `libheif-rs` support as needed on your OS.
+The included Nix flake provides all non-Rust build requirements: `libheif` and
+`pkg-config`. Rust remains managed separately, for example with rustup.
+
+```bash
+nix develop
+cargo build
+```
+
+With direnv and nix-direnv, add `use flake` to a local `.envrc` to load the
+environment automatically.
 
 ## Usage
 
@@ -28,7 +37,7 @@ Options:
 
 ```bash
 cargo run -- /path/to/Japan \
-  --max-size-mb 10 \
+  --max-size-mb 25 \
   --output japan.pdf \
   --page-size a4 \
   --margin-mm 12 \
@@ -48,5 +57,5 @@ cargo run -- /path/to/Japan \
 
 ## Notes
 
-- Current decoder path uses `image::open`; HEIC may require additional integration/runtime setup.
+- HEIC and HEIF images are decoded through `libheif`.
 - Compression strategy is iterative with quality/size fallback and can be refined to binary search for tighter targeting.
